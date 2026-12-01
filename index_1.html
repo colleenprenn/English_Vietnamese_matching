@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghép từ Anh–Việt | Học tập & Giảng dạy ngoại ngữ</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f6;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #dbeafe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --focus-ring: #2563eb;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .title-group h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.925rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background-color: #fffafa;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    main {
+      flex: 1;
+      padding: 1.5rem 1rem 2rem;
+    }
+
+    .status-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .badge-success {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .dataset-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .feedback-banner {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 500;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-left: 4px solid var(--primary);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feedback-banner.is-success {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border-left-color: var(--success);
+    }
+
+    .feedback-banner.is-error {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      border-left-color: var(--danger);
+    }
+
+    .feedback-banner.is-complete {
+      background-color: var(--success-bg);
+      color: #14532d;
+      border-left-color: var(--success);
+      font-weight: 700;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .column-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--bg-subtle);
+    }
+
+    .column-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .column-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .word-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .word-card {
+      width: 100%;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .word-card:hover:not(:disabled):not(.is-matched) {
+      border-color: var(--primary);
+      background-color: #f8fafc;
+    }
+
+    .word-card.is-selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      color: var(--primary-hover);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+
+    .word-card.is-wrong {
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+      color: var(--danger);
+      animation: shake 0.35s ease;
+    }
+
+    .word-card.is-matched {
+      border-color: var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success);
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .card-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.75);
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .editor-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .editor-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .editor-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .editor-body {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--bg-subtle);
+      display: none;
+    }
+
+    .editor-body.is-open {
+      display: block;
+    }
+
+    .editor-help {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .editor-textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.925rem;
+      line-height: 1.45;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      resize: vertical;
+      color: var(--text-primary);
+      background-color: #ffffff;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .editor-actions-left,
+    .editor-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .error-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .error-box.is-visible {
+      display: block;
+    }
+
+    .error-box ul {
+      margin-left: 1.25rem;
+      margin-top: 0.35rem;
+    }
+
+    .storage-note {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="title-group">
+        <h1>Ghép từ Anh–Việt</h1>
+        <p>Công cụ luyện tập và giảng dạy từ vựng song ngữ (8 cặp từ mỗi lượt)</p>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Thanh công cụ trò chơi">
+        <button type="button" class="btn btn-primary" id="btn-sample-data" aria-label="Nạp bộ dữ liệu mẫu 8 cặp từ">
+          Dữ liệu mẫu
+        </button>
+        <button type="button" class="btn" id="btn-reset" aria-label="Làm lại lượt chơi hiện tại">
+          Làm lại
+        </button>
+        <button type="button" class="btn" id="btn-toggle-editor" aria-expanded="false" aria-controls="editor-body">
+          Nhập bộ từ tùy chỉnh
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="status-panel" aria-label="Trạng thái luyện tập">
+        <div class="stats-row">
+          <div class="badges">
+            <span class="badge badge-success" id="stat-matched" aria-live="polite">Đã khóa: 0 / 8 cặp</span>
+            <span class="badge badge-danger" id="stat-wrong" aria-live="polite">Chọn sai: 0 lần</span>
+            <span class="badge" id="stat-attempts" aria-live="polite">Tổng lượt thử: 0</span>
+          </div>
+          <span class="dataset-label" id="dataset-name">Bộ từ: Dữ liệu mẫu cơ bản (8 cặp)</span>
+        </div>
+        <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite">
+          Hướng dẫn: Chọn 1 thẻ Tiếng Anh ở cột trái và 1 thẻ Tiếng Việt tương ứng ở cột phải.
+        </div>
+      </section>
+
+      <section class="board-grid" aria-label="Bảng ghép từ song ngữ">
+        <div class="column-card">
+          <div class="column-header">
+            <h2 class="column-title" id="col-en-heading">Cột Tiếng Anh (English)</h2>
+            <span class="column-hint">Chọn 1 từ</span>
+          </div>
+          <ul class="word-list" id="list-en" role="list" aria-labelledby="col-en-heading"></ul>
+        </div>
+
+        <div class="column-card">
+          <div class="column-header">
+            <h2 class="column-title" id="col-vi-heading">Cột Tiếng Việt (Nghĩa tương đương)</h2>
+            <span class="column-hint">Chọn 1 nghĩa</span>
+          </div>
+          <ul class="word-list" id="list-vi" role="list" aria-labelledby="col-vi-heading"></ul>
+        </div>
+      </section>
+
+      <section class="editor-panel" aria-label="Soạn bộ từ vựng tùy chỉnh">
+        <div class="editor-header">
+          <h2>Tùy chỉnh danh sách 8 cặp từ (Dành cho giảng dạy &amp; ôn tập)</h2>
+          <button type="button" class="btn" id="btn-editor-header-toggle" aria-expanded="false" aria-controls="editor-body">
+            Mở trình soạn thảo
+          </button>
+        </div>
+
+        <div class="editor-body" id="editor-body">
+          <p class="editor-help">
+            Nhập đúng <strong>8 dòng</strong>, mỗi dòng gồm 1 từ/cụm từ Tiếng Anh và 1 nghĩa Tiếng Việt ngăn cách bởi dấu gạch thẳng <code>|</code> hoặc dấu gạch chéo <code>/</code> (ví dụ: <code>book | sách</code>). Nếu dữ liệu sai định dạng, hệ thống sẽ báo lỗi rõ ràng và <strong>không làm mất kết quả lượt chơi hiện tại</strong>.
+          </p>
+          <label for="custom-pairs-input" class="editor-help" style="display:block; font-weight:600; color:var(--text-primary);">
+            Danh sách 8 cặp từ (Anh | Việt):
+          </label>
+          <textarea id="custom-pairs-input" class="editor-textarea" spellcheck="false" aria-describedby="editor-error-box"></textarea>
+
+          <div class="error-box" id="editor-error-box" role="alert" aria-live="assertive"></div>
+
+          <div class="editor-actions">
+            <div class="editor-actions-left">
+              <button type="button" class="btn btn-primary" id="btn-apply-custom">
+                Áp dụng bộ từ mới
+              </button>
+              <button type="button" class="btn" id="btn-fill-sample-input">
+                Điền mẫu vào ô nhập
+              </button>
+            </div>
+            <div class="editor-actions-right">
+              <button type="button" class="btn btn-danger-outline" id="btn-clear-storage">
+                Xóa dữ liệu đã lưu của ứng dụng
+              </button>
+            </div>
+          </div>
+          <p class="storage-note" id="storage-status-note">
+            Trạng thái lưu trữ cục bộ: Sẵn sàng.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Ứng dụng minh họa phục vụ học tập.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DEFAULT_SAMPLE_PAIRS = [
+        { id: "pair-1", en: "book", vi: "sách" },
+        { id: "pair-2", en: "pen", vi: "bút" },
+        { id: "pair-3", en: "table", vi: "cái bàn" },
+        { id: "pair-4", en: "chair", vi: "cái ghế" },
+        { id: "pair-5", en: "water", vi: "nước" },
+        { id: "pair-6", en: "teacher", vi: "giáo viên" },
+        { id: "pair-7", en: "student", vi: "học sinh" },
+        { id: "pair-8", en: "school", vi: "trường học" }
+      ];
+
+      var STORAGE_KEY = "ghep_tu_anh_viet_v1::" + (window.location.pathname || "/");
+
+      var state = {
+        datasetLabel: "Dữ liệu mẫu cơ bản (8 cặp)",
+        pairs: clonePairs(DEFAULT_SAMPLE_PAIRS),
+        enOrder: [],
+        viOrder: [],
+        selectedEnId: null,
+        selectedViId: null,
+        matchedIds: {},
+        wrongHighlight: { enId: null, viId: null },
+        wrongCount: 0,
+        attemptCount: 0,
+        isLockedTransition: false
+      };
+
+      var wrongTimerId = null;
+
+      var elListEn = document.getElementById("list-en");
+      var elListVi = document.getElementById("list-vi");
+      var elStatMatched = document.getElementById("stat-matched");
+      var elStatWrong = document.getElementById("stat-wrong");
+      var elStatAttempts = document.getElementById("stat-attempts");
+      var elDatasetName = document.getElementById("dataset-name");
+      var elFeedback = document.getElementById("feedback-banner");
+
+      var btnSampleData = document.getElementById("btn-sample-data");
+      var btnReset = document.getElementById("btn-reset");
+      var btnToggleEditor = document.getElementById("btn-toggle-editor");
+      var btnEditorHeaderToggle = document.getElementById("btn-editor-header-toggle");
+      var elEditorBody = document.getElementById("editor-body");
+      var elCustomInput = document.getElementById("custom-pairs-input");
+      var elErrorBox = document.getElementById("editor-error-box");
+      var btnApplyCustom = document.getElementById("btn-apply-custom");
+      var btnFillSampleInput = document.getElementById("btn-fill-sample-input");
+      var btnClearStorage = document.getElementById("btn-clear-storage");
+      var elStorageNote = document.getElementById("storage-status-note");
+
+      function clonePairs(list) {
+        return list.map(function (item) {
+          return { id: item.id, en: item.en, vi: item.vi };
+        });
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function safeSaveToStorage(payload) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          updateStorageNote("Đã lưu bộ từ vào trình duyệt (khóa riêng theo ứng dụng).");
+          return true;
+        } catch (err) {
+          updateStorageNote("Không thể lưu vào localStorage (trình duyệt đang chặn lưu trữ cục bộ). Ứng dụng vẫn hoạt động bình thường trên bộ nhớ tạm.");
+          return false;
+        }
+      }
+
+      function safeLoadFromStorage() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            updateStorageNote("Chưa có dữ liệu lưu riêng. Đang dùng bộ dữ liệu mẫu.");
+            return null;
+          }
+          var parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.pairs) || parsed.pairs.length !== 8) {
+            return null;
+          }
+          var validated = [];
+          for (var i = 0; i < parsed.pairs.length; i++) {
+            var item = parsed.pairs[i];
+            if (!item || typeof item.en !== "string" || typeof item.vi !== "string") {
+              return null;
+            }
+            var enClean = item.en.trim();
+            var viClean = item.vi.trim();
+            if (!enClean || !viClean) {
+              return null;
+            }
+            validated.push({
+              id: "pair-" + (i + 1),
+              en: enClean,
+              vi: viClean
+            });
+          }
+          updateStorageNote("Đã nạp bộ từ đã lưu trước đó từ localStorage.");
+          return {
+            datasetLabel: typeof parsed.datasetLabel === "string" && parsed.datasetLabel.trim()
+              ? parsed.datasetLabel.trim()
+              : "Bộ từ tùy chỉnh đã lưu (8 cặp)",
+            pairs: validated
+          };
+        } catch (err) {
+          updateStorageNote("Trình duyệt đang hạn chế truy cập localStorage; đang dùng dữ liệu trong phiên.");
+          return null;
+        }
+      }
+
+      function safeClearStorage() {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+          updateStorageNote("Đã xóa sạch dữ liệu lưu riêng của ứng dụng khỏi trình duyệt.");
+          return true;
+        } catch (err) {
+          updateStorageNote("Không thể truy cập localStorage để xóa (trình duyệt đang chặn).");
+          return false;
+        }
+      }
+
+      function updateStorageNote(message) {
+        elStorageNote.textContent = "Trạng thái lưu trữ: " + message;
+      }
+
+      function startRound(newPairs, newLabel) {
+        if (wrongTimerId !== null) {
+          clearTimeout(wrongTimerId);
+          wrongTimerId = null;
+        }
+        if (newPairs) {
+          state.pairs = clonePairs(newPairs);
+        }
+        if (newLabel) {
+          state.datasetLabel = newLabel;
+        }
+        state.enOrder = shuffleArray(state.pairs);
+        state.viOrder = shuffleArray(state.pairs);
+        if (state.enOrder.every(function (item, idx) { return item.id === state.viOrder[idx].id; })) {
+          state.viOrder.reverse();
+        }
+        state.selectedEnId = null;
+        state.selectedViId = null;
+        state.matchedIds = {};
+        state.wrongHighlight = { enId: null, viId: null };
+        state.wrongCount = 0;
+        state.attemptCount = 0;
+        state.isLockedTransition = false;
+
+        setFeedback("Hướng dẫn: Chọn 1 thẻ Tiếng Anh ở cột trái và 1 thẻ Tiếng Việt tương ứng ở cột phải.", "neutral");
+        renderAll();
+      }
+
+      function setFeedback(text, type) {
+        elFeedback.textContent = text;
+        elFeedback.className = "feedback-banner";
+        if (type === "success") {
+          elFeedback.classList.add("is-success");
+        } else if (type === "error") {
+          elFeedback.classList.add("is-error");
+        } else if (type === "complete") {
+          elFeedback.classList.add("is-complete");
+        }
+      }
+
+      function handleSelectEn(pairId) {
+        if (state.isLockedTransition || state.matchedIds[pairId]) {
+          return;
+        }
+        clearWrongHighlight();
+        if (state.selectedEnId === pairId) {
+          state.selectedEnId = null;
+          setFeedback("Đã bỏ chọn thẻ Tiếng Anh. Hãy chọn lại một thẻ.", "neutral");
+          renderBoard();
+          return;
+        }
+        state.selectedEnId = pairId;
+        if (state.selectedViId) {
+          evaluateSelection();
+        } else {
+          var chosen = findPairById(pairId);
+          setFeedback("Đã chọn từ Tiếng Anh: \"" + chosen.en + "\". Tiếp theo, hãy chọn nghĩa Tiếng Việt tương ứng.", "neutral");
+          renderBoard();
+        }
+      }
+
+      function handleSelectVi(pairId) {
+        if (state.isLockedTransition || state.matchedIds[pairId]) {
+          return;
+        }
+        clearWrongHighlight();
+        if (state.selectedViId === pairId) {
+          state.selectedViId = null;
+          setFeedback("Đã bỏ chọn thẻ Tiếng Việt. Hãy chọn lại một thẻ.", "neutral");
+          renderBoard();
+          return;
+        }
+        state.selectedViId = pairId;
+        if (state.selectedEnId) {
+          evaluateSelection();
+        } else {
+          var chosen = findPairById(pairId);
+          setFeedback("Đã chọn nghĩa Tiếng Việt: \"" + chosen.vi + "\". Tiếp theo, hãy chọn từ Tiếng Anh tương ứng.", "neutral");
+          renderBoard();
+        }
+      }
+
+      function clearWrongHighlight() {
+        if (wrongTimerId !== null) {
+          clearTimeout(wrongTimerId);
+          wrongTimerId = null;
+        }
+        state.wrongHighlight = { enId: null, viId: null };
+      }
+
+      function findPairById(id) {
+        for (var i = 0; i < state.pairs.length; i++) {
+          if (state.pairs[i].id === id) {
+            return state.pairs[i];
+          }
+        }
+        return null;
+      }
+
+      function evaluateSelection() {
+        var enPair = findPairById(state.selectedEnId);
+        var viPair = findPairById(state.selectedViId);
+        if (!enPair || !viPair) {
+          return;
+        }
+
+        state.attemptCount += 1;
+
+        if (enPair.id === viPair.id) {
+          state.matchedIds[enPair.id] = true;
+          state.selectedEnId = null;
+          state.selectedViId = null;
+
+          var matchedTotal = Object.keys(state.matchedIds).length;
+          if (matchedTotal === state.pairs.length) {
+            setFeedback(
+              "Hoàn thành! Bạn đã ghép đúng toàn bộ " + state.pairs.length + " cặp từ (Sai: " + state.wrongCount + " lần). Nhấn \"Làm lại\" để luyện tập tiếp.",
+              "complete"
+            );
+          } else {
+            setFeedback(
+              "Chính xác! Đã khóa cặp: \"" + enPair.en + "\" — \"" + viPair.vi + "\" (" + matchedTotal + "/" + state.pairs.length + " cặp).",
+              "success"
+            );
+          }
+          renderAll();
+        } else {
+          state.wrongCount += 1;
+          var wrongEnId = enPair.id;
+          var wrongViId = viPair.id;
+          state.wrongHighlight = { enId: wrongEnId, viId: wrongViId };
+          state.selectedEnId = null;
+          state.selectedViId = null;
+          state.isLockedTransition = true;
+
+          setFeedback(
+            "Chưa đúng! \"" + enPair.en + "\" không khớp với \"" + viPair.vi + "\". Hãy thử ghép lại.",
+            "error"
+          );
+          renderAll();
+
+          wrongTimerId = setTimeout(function () {
+            state.wrongHighlight = { enId: null, viId: null };
+            state.isLockedTransition = false;
+            wrongTimerId = null;
+            renderBoard();
+          }, 650);
+        }
+      }
+
+      function renderStats() {
+        var matchedTotal = Object.keys(state.matchedIds).length;
+        elStatMatched.textContent = "Đã khóa: " + matchedTotal + " / " + state.pairs.length + " cặp";
+        elStatWrong.textContent = "Chọn sai: " + state.wrongCount + " lần";
+        elStatAttempts.textContent = "Tổng lượt thử: " + state.attemptCount;
+        elDatasetName.textContent = "Bộ từ: " + state.datasetLabel;
+      }
+
+      function renderBoard() {
+        renderColumn(elListEn, state.enOrder, "en");
+        renderColumn(elListVi, state.viOrder, "vi");
+      }
+
+      function renderColumn(containerEl, items, lang) {
+        containerEl.textContent = "";
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-card";
+
+          var isMatched = Boolean(state.matchedIds[item.id]);
+          var isSelected = lang === "en"
+            ? state.selectedEnId === item.id
+            : state.selectedViId === item.id;
+          var isWrong = lang === "en"
+            ? state.wrongHighlight.enId === item.id
+            : state.wrongHighlight.viId === item.id;
+
+          if (isMatched) {
+            btn.classList.add("is-matched");
+            btn.disabled = true;
+          } else {
+            if (isSelected) {
+              btn.classList.add("is-selected");
+            }
+            if (isWrong) {
+              btn.classList.add("is-wrong");
+            }
+          }
+
+          var labelText = lang === "en" ? item.en : item.vi;
+          var langName = lang === "en" ? "Tiếng Anh" : "Tiếng Việt";
+          var stateDesc = isMatched ? " (Đã khóa)" : (isSelected ? " (Đang chọn)" : "");
+          btn.setAttribute("aria-label", langName + ": " + labelText + stateDesc);
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+          var spanWord = document.createElement("span");
+          spanWord.textContent = labelText;
+          btn.appendChild(spanWord);
+
+          if (isMatched) {
+            var spanStatus = document.createElement("span");
+            spanStatus.className = "card-badge";
+            spanStatus.textContent = "Đã khóa";
+            btn.appendChild(spanStatus);
+          } else if (isSelected) {
+            var spanSel = document.createElement("span");
+            spanSel.className = "card-badge";
+            spanSel.textContent = "Đang chọn";
+            btn.appendChild(spanSel);
+          }
+
+          (function (currentId, currentLang) {
+            btn.addEventListener("click", function () {
+              if (currentLang === "en") {
+                handleSelectEn(currentId);
+              } else {
+                handleSelectVi(currentId);
+              }
+            });
+          })(item.id, lang);
+
+          li.appendChild(btn);
+          containerEl.appendChild(li);
+        }
+      }
+
+      function renderAll() {
+        renderStats();
+        renderBoard();
+      }
+
+      function validateAndParseCustomInput(rawText) {
+        var errors = [];
+        if (typeof rawText !== "string" || !rawText.trim()) {
+          errors.push("Ô nhập đang trống. Vui lòng nhập đúng 8 cặp từ theo định dạng: từ Tiếng Anh | nghĩa Tiếng Việt.");
+          return { valid: false, errors: errors, pairs: null };
+        }
+
+        var lines = rawText
+          .split(/\r?\n/)
+          .map(function (line) { return line.trim(); })
+          .filter(function (line) { return line.length > 0; });
+
+        if (lines.length !== 8) {
+          errors.push("Cần nhập chính xác 8 cặp từ (hiện tại đang có " + lines.length + " dòng có nội dung).");
+        }
+
+        var parsedPairs = [];
+        var seenEn = {};
+        var seenVi = {};
+
+        for (var i = 0; i < lines.length; i++) {
+          var lineNum = i + 1;
+          var line = lines[i];
+          var parts = line.indexOf("|") !== -1 ? line.split("|") : line.split("/");
+
+          if (parts.length !== 2) {
+            errors.push("Dòng " + lineNum + " (\"" + line + "\"): Phải có đúng 1 dấu ngăn cách '|' hoặc '/' giữa từ Tiếng Anh và nghĩa Tiếng Việt.");
+            continue;
+          }
+
+          var enWord = parts[0].trim();
+          var viWord = parts[1].trim();
+
+          if (!enWord || !viWord) {
+            errors.push("Dòng " + lineNum + ": Từ Tiếng Anh và nghĩa Tiếng Việt đều không được để trống.");
+            continue;
+          }
+
+          if (enWord.length > 60 || viWord.length > 80) {
+            errors.push("Dòng " + lineNum + ": Độ dài từ/nghĩa vượt quá giới hạn cho phép (tối đa 60 ký tự Anh, 80 ký tự Việt).");
+            continue;
+          }
+
+          var enKey = enWord.toLowerCase();
+          var viKey = viWord.toLowerCase();
+
+          if (seenEn[enKey]) {
+            errors.push("Dòng " + lineNum + ": Từ Tiếng Anh \"" + enWord + "\" bị trùng lặp với dòng trước.");
+          }
+          if (seenVi[viKey]) {
+            errors.push("Dòng " + lineNum + ": Nghĩa Tiếng Việt \"" + viWord + "\" bị trùng lặp với dòng trước.");
+          }
+
+          seenEn[enKey] = true;
+          seenVi[viKey] = true;
+
+          parsedPairs.push({
+            id: "pair-" + lineNum,
+            en: enWord,
+            vi: viWord
+          });
+        }
+
+        if (errors.length > 0) {
+          return { valid: false, errors: errors, pairs: null };
+        }
+
+        return { valid: true, errors: [], pairs: parsedPairs };
+      }
+
+      function showEditorErrors(errors) {
+        elErrorBox.textContent = "";
+        var title = document.createElement("strong");
+        title.textContent = "Dữ liệu nhập chưa hợp lệ (kết quả lượt chơi hiện tại vẫn được giữ nguyên):";
+        elErrorBox.appendChild(title);
+
+        var ul = document.createElement("ul");
+        for (var i = 0; i < errors.length; i++) {
+          var li = document.createElement("li");
+          li.textContent = errors[i];
+          ul.appendChild(li);
+        }
+        elErrorBox.appendChild(ul);
+        elErrorBox.classList.add("is-visible");
+      }
+
+      function hideEditorErrors() {
+        elErrorBox.textContent = "";
+        elErrorBox.classList.remove("is-visible");
+      }
+
+      function formatPairsToLines(pairs) {
+        return pairs.map(function (p) {
+          return p.en + " | " + p.vi;
+        }).join("\n");
+      }
+
+      function toggleEditorVisibility() {
+        var isOpen = elEditorBody.classList.toggle("is-open");
+        btnToggleEditor.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btnEditorHeaderToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btnEditorHeaderToggle.textContent = isOpen ? "Thu gọn trình soạn thảo" : "Mở trình soạn thảo";
+      }
+
+      btnSampleData.addEventListener("click", function () {
+        hideEditorErrors();
+        elCustomInput.value = formatPairsToLines(DEFAULT_SAMPLE_PAIRS);
+        startRound(DEFAULT_SAMPLE_PAIRS, "Dữ liệu mẫu cơ bản (8 cặp)");
+        safeSaveToStorage({
+          datasetLabel: "Dữ liệu mẫu cơ bản (8 cặp)",
+          pairs: DEFAULT_SAMPLE_PAIRS
+        });
+      });
+
+      btnReset.addEventListener("click", function () {
+        startRound(state.pairs, state.datasetLabel);
+      });
+
+      btnToggleEditor.addEventListener("click", toggleEditorVisibility);
+      btnEditorHeaderToggle.addEventListener("click", toggleEditorVisibility);
+
+      btnFillSampleInput.addEventListener("click", function () {
+        hideEditorErrors();
+        elCustomInput.value = formatPairsToLines(DEFAULT_SAMPLE_PAIRS);
+        elCustomInput.focus();
+      });
+
+      btnApplyCustom.addEventListener("click", function () {
+        var result = validateAndParseCustomInput(elCustomInput.value);
+        if (!result.valid) {
+          showEditorErrors(result.errors);
+          return;
+        }
+        hideEditorErrors();
+        var customLabel = "Bộ từ tùy chỉnh (8 cặp)";
+        startRound(result.pairs, customLabel);
+        safeSaveToStorage({
+          datasetLabel: customLabel,
+          pairs: result.pairs
+        });
+      });
+
+      btnClearStorage.addEventListener("click", function () {
+        safeClearStorage();
+      });
+
+      var savedData = safeLoadFromStorage();
+      if (savedData) {
+        elCustomInput.value = formatPairsToLines(savedData.pairs);
+        startRound(savedData.pairs, savedData.datasetLabel);
+      } else {
+        elCustomInput.value = formatPairsToLines(DEFAULT_SAMPLE_PAIRS);
+        startRound(DEFAULT_SAMPLE_PAIRS, "Dữ liệu mẫu cơ bản (8 cặp)");
+      }
+    })();
+  </script>
+</body>
+</html>
